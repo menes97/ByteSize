@@ -6,6 +6,22 @@ namespace ByteSizeLib.Tests
     public class ToStringMethod
     {
         [Fact]
+        public void RecognizesUppercaseBinaryUnitsUnderTurkishCulture()
+        {
+            var previousCulture = CultureInfo.CurrentCulture;
+            try
+            {
+                CultureInfo.CurrentCulture = new CultureInfo("tr-TR");
+                var size = ByteSize.FromKibiBytes(1.5);
+                Assert.Equal("1.5 KIB", size.ToString("0.0 KIB", CultureInfo.InvariantCulture));
+            }
+            finally
+            {
+                CultureInfo.CurrentCulture = previousCulture;
+            }
+        }
+
+        [Fact]
         public void ReturnsLargestSuffix()
         {
             // Arrange
